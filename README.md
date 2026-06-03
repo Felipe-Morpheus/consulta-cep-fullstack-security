@@ -1,96 +1,81 @@
+🔐 Consulta CEP - Fullstack (Spring Boot + Angular)
 
-# 🔐 Consulta CEP - Fullstack com Spring Boot + Angular
+Sistema fullstack de consulta de CEP com autenticação JWT, consumo da API ViaCEP e persistência de histórico por usuário.
 
-Projeto completo de consulta de CEP com autenticação JWT, desenvolvido para estudos fullstack.
+📁 Arquitetura do Projeto
+🧠 Backend (Spring Boot)
 
----
+Arquitetura em camadas, com separação clara de responsabilidades.
 
-## 📁 Estrutura do Projeto
-
-### Backend (Spring Boot)
 src/main/java/com/consulta/Consulta_cep_api/
-├── Config/ # Configurações CORS
-├── Controller/ # AuthController, RegistroController
-├── DTO/ # LoginRequest, LoginResponse, RegistroResponse
-├── Entity/ # Usuario, Registro
-├── Exception/ # Tratamento de erros
-├── Repository/ # UsuarioRepository, RegistroRepository
-├── Security/ # JwtService, SecurityConfig
-└── Service/ # AuthService, RegistroService
 
-
-### Frontend (Angular)
+├── config/        → Configurações globais (CORS, Beans, MVC)
+├── controller/    → Endpoints REST (Auth, Usuário, CEP)
+├── dto/           → Objetos de transferência de dados
+├── entity/        → Entidades JPA (Usuario, Registro, etc.)
+├── exception/     → Tratamento global de exceções
+├── repository/    → Acesso ao banco de dados
+├── security/      → JWT, filtros e configuração Spring Security
+└── service/       → Regras de negócio da aplicação
+🌐 Frontend (Angular)
 src/app/
-├── auth/ # AuthService (login JWT)
-├── cep/ # CepService + componente consulta-cep
-├── models/ # LoginRequest, LoginResponse
-├── pages/ # LoginComponent, HomeComponent
-└── services/ # Serviços auxiliares
 
-
-
----
-
-## ✅ Funcionalidades
-
-- Login com **JWT** (Spring Security)
-- Consulta de CEP via **ViaCEP**
-- **Registro automático** da consulta no banco (relacionado ao usuário logado)
-- Frontend Angular com rotas protegidas
-
----
-
-## 🧪 Testes realizados
-
-| Ferramenta | O que foi testado |
-|------------|-------------------|
-| **Postman** | Endpoints `/auth/login` e `/api/cep/{cep}` |
-| **Console PostgreSQL** | Visualização das tabelas criadas automaticamente |
-| **Navegador (F12)** | Comunicação frontend ↔ backend, token JWT |
-| **Console Angular** | Logs e depuração |
-
----
-
-## 🚀 Como executar
-
-### 1. Banco de Dados (PostgreSQL)
-
-```sql
+├── auth/        → Login e autenticação JWT
+├── cep/         → Consulta de CEP e integração com backend
+├── models/      → Interfaces e tipos (Login, Response etc.)
+├── pages/       → Telas principais (Login, Home)
+└── services/    → Serviços HTTP auxiliares
+⚙️ Funcionalidades
+🔐 Autenticação com JWT (Spring Security)
+👤 Cadastro e login de usuários
+📍 Consulta de CEP via API externa (ViaCEP)
+💾 Registro automático de consultas por usuário logado
+🔒 Rotas protegidas no frontend (Angular)
+🔄 Comunicação fullstack via REST API
+🧪 Validação e testes
+Postman → testes de autenticação e endpoints
+PostgreSQL → verificação de persistência dos dados
+DevTools (Browser) → comunicação Angular ↔ API
+Console Angular → debug das requisições HTTP
+🚀 Como executar o projeto
+🗄️ Banco de dados (PostgreSQL)
 CREATE DATABASE cepdb;
-As tabelas usuario e registro são criadas automaticamente pelo Hibernate.
+⚙️ Backend (Spring Boot)
 
-2. Backend (Spring Boot)
-Configure o application.properties:
+O backend é executado diretamente pela IDE (IntelliJ IDEA):
 
-properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/cepdb
-spring.datasource.username=postgres
-spring.datasource.password=SUA_SENHA
+Executar a classe principal:
+ConsultaCepApiApplication
+Ou clicar em Run ▶️ no IntelliJ
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+O banco deve estar rodando e configurado no application.properties.
 
-jwt.secret=SUA_CHAVE_SECRETA
-jwt.expiration=86400000
-
-cep.api.base-url=https://viacep.com.br/ws/
-Execute:
-
-bash
-cd backend
-./gradlew bootRun
-3. Frontend (Angular)
-bash
-cd frontend
+🌐 Frontend (Angular)
 npm install
 ng serve -o
-🔗 Endpoints Principais
-Método	Endpoint	Autenticação	Descrição
-POST	/auth/login	❌	Login - retorna token JWT
-GET	/api/cep/{cep}	✅ Bearer Token	Consulta CEP e salva histórico
-📦 Tecnologias
-Camada	Tecnologias
-Backend	Java 21, Spring Boot, Spring Security, JWT, Hibernate, PostgreSQL
-Frontend	Angular 18 (Standalone), TypeScript
-Banco	PostgreSQL
-Testes	Postman, Console SQL, DevTools
+🔗 Endpoints principais
+Método	Endpoint	Segurança	Descrição
+POST	/auth/login	Público	Autenticação e geração de JWT
+GET	/api/cep/{cep}	Bearer Token	Consulta CEP e salva histórico
+🧱 Tecnologias utilizadas
+Backend
+Java 21
+Spring Boot
+Spring Security
+JWT
+Hibernate / JPA
+PostgreSQL
+Frontend
+Angular 18 (Standalone)
+TypeScript
+HttpClient
+Ferramentas
+IntelliJ IDEA
+Postman
+PostgreSQL
+Chrome DevTools
+📌 Observações do projeto
+Arquitetura baseada em camadas (Controller → Service → Repository)
+Segurança com JWT Stateless
+Integração com API externa ViaCEP
+Persistência de histórico por usuário autenticado
