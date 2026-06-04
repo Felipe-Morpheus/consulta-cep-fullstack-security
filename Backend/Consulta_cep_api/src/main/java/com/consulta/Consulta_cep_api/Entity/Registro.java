@@ -135,7 +135,7 @@ public class Registro {
                 ", bairro='" + bairro + '\'' +
                 ", localidade='" + localidade + '\'' +
                 ", uf='" + uf + '\'' +
-                ", usuario=" + usuario +
+                ", usuarioId=" + (usuario != null ? usuario.getId() : null) +
                 '}';
     }
 
